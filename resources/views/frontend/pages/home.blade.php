@@ -8,27 +8,189 @@ $lawyers=[['Alicia M. Herrera','Herrera Law Group','Los Angeles','1551836022-d5d
 @endphp
 @section('page_css')
 <style>
-.site-header{background:#fff}.topline{height:27px;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:11px}.nav-wrap{height:116px;display:flex;align-items:center;justify-content:space-between}.brand{text-decoration:none;color:var(--navy)}.brand img{width:305px;max-height:78px;object-fit:contain}.brand-fallback{display:flex;align-items:center;gap:14px;font:23px Georgia,serif}.brand-fallback>b{font-size:34px;border:2px solid #8c806b;padding:6px}.brand-fallback span{display:flex;flex-direction:column}.brand-fallback small{font:9px Arial;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}.main-nav{display:flex;gap:29px}.main-nav a{color:var(--ink);text-decoration:none;font-size:12px}.menu-toggle{display:none;border:0;background:none;color:var(--navy);font-size:28px}.helpbar{border-block:1px solid var(--line)}.helpgrid{display:grid;grid-template-columns:repeat(4,1fr)}.helpgrid a{min-height:70px;display:flex;align-items:center;justify-content:center;gap:13px;color:var(--ink);text-decoration:none;border-right:1px solid #e7e7e2}.helpgrid a:first-child{border-left:1px solid #e7e7e2}.helpgrid i{font-size:25px;color:var(--navy)}.helpgrid span{display:flex;flex-direction:column;font:14px Georgia}.helpgrid small{font:10px Arial;color:#56616a;margin-top:3px}
-.hero{min-height:410px;display:flex;align-items:center;background:linear-gradient(90deg,#fffffff7 0%,#ffffffd9 38%,#ffffff10 67%),url('{{asset('images/socal/hero-la.jpg')}}') center/cover}.hero-copy{width:570px;padding:55px 0}.hero h1{font:700 clamp(38px,4.2vw,59px)/.98 Georgia;letter-spacing:-.035em;margin:0 0 22px;color:#09273d}.hero p{max-width:430px;font-size:14px;line-height:1.55;color:#394c57}.btns{display:flex;gap:14px;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 23px;border:1px solid #9ba6a7;background:#fff;color:var(--navy);text-decoration:none;font-size:12px}.button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.section{padding:44px 0}.section-title{text-align:center;font:30px Georgia;margin:0 0 8px}.section-title:after{display:block;width:48px;height:2px;margin:12px auto 0;background:var(--green);content:""}
-.notice-grid{display:grid;grid-template-columns:240px repeat(3,1fr);border-bottom:1px solid var(--line)}.notice-intro{padding:26px 24px 24px 0}.notice-intro h2{font:30px/1.04 Georgia;margin:0 0 15px}.notice-intro:after{content:"";display:block;width:52px;height:2px;background:var(--green)}.notice-card{text-align:center;padding:28px 24px 25px;border-left:1px solid var(--line)}.notice-card i{font-size:40px;color:var(--green)}.notice-card h3{font:21px Georgia;margin:16px 0 10px}.notice-card p{min-height:58px;font-size:12px;line-height:1.55;color:var(--muted)}.notice-card .button{width:100%;min-height:36px;padding:0}
-.sequence{display:grid;grid-template-columns:42% 58%;background:#fff}.sequence-copy{padding:55px 72px;background:var(--navy);color:#fff}.sequence-copy h2{font:34px/1.1 Georgia;margin:0}.sequence-copy h2:after{display:block;content:"";width:58px;height:2px;background:#86a98e;margin:18px 0 28px}.sequence-copy p{font-size:13px;line-height:1.65;color:#dde5e8}.sequence-copy em{font:italic 16px/1.55 Georgia;color:#cedbdd}.steps{padding:33px 55px;counter-reset:step}.step{position:relative;padding:0 0 17px 43px;counter-increment:step}.step:before{position:absolute;left:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;font-size:12px;content:counter(step)}.step:not(:last-child):after{position:absolute;left:13px;top:28px;width:1px;height:calc(100% - 20px);background:#b5c5b8;content:""}.step b{display:block;font:17px Georgia}.step small{font-size:11px;color:var(--muted)}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.review-card{display:grid;grid-template-columns:50px 1fr;gap:15px;padding:20px;border:1px solid var(--line);background:#fff}.review-card i{font-size:35px;color:var(--green)}.review-card h3{font:16px Georgia;margin:0 0 6px}.review-card p{font-size:11px;line-height:1.45;margin:0;color:var(--muted)}.urgency{display:grid;grid-template-columns:1fr 1fr}.urgency-img{min-height:265px;background:url('{{asset('images/socal/hero-la.jpg')}}') center 62%/cover}.urgency-copy{padding:42px 55px;background:var(--navy);color:#fff}.urgency-copy h2{font:30px/1.05 Georgia}.urgency-copy p{font-size:13px;line-height:1.6;color:#d8e1e5}
-.articles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:27px}.article{border:1px solid var(--line);background:#fff}.article img{width:100%;height:135px;object-fit:cover}.article div{padding:16px}.article h3{font:18px Georgia;margin:0 0 8px}.article p{font-size:11px;color:var(--muted);min-height:34px}.article a{color:var(--navy);font:bold 11px Arial;text-decoration:none}.attorney-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:26px}.attorney{text-align:center;border:1px solid var(--line);background:#fff;padding-bottom:15px}.attorney img{width:100%;height:180px;object-fit:cover;object-position:center top}.attorney h3{font:15px Georgia;margin:13px 5px 4px}.attorney p{font-size:10px;line-height:1.45;margin:0;color:var(--muted)}.attorney .button{min-height:29px;margin-top:10px;padding:0 14px;font-size:9px}
-.inquiry{background:#fff;border-block:1px solid var(--line)}.process-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:880px;margin:30px auto 0}.process-item{text-align:center;position:relative;padding:0 25px}.process-item:not(:last-child):after{position:absolute;top:26px;right:-40px;width:80px;border-top:1px dashed #799085;content:""}.process-item i{font-size:42px;color:var(--green)}.process-item b{display:block;font:16px Georgia;margin:7px}.process-item p{font-size:10px;color:var(--muted)}.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}.faq details{border-bottom:1px solid var(--line);padding:10px 3px;font-size:12px}.cities{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cities span{padding:9px;text-align:center;border:1px solid var(--line);background:#fff;font-size:10px}.contact-form{margin-top:32px;padding:24px;border:1px solid var(--line);background:#fff}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:9px;margin-bottom:4px}.field input{width:100%;height:34px;border:1px solid #ccd2cf;padding:0 10px;font-size:11px}.submit{display:flex;width:390px;max-width:100%;margin:18px auto 0}.confidential{text-align:center;font-size:9px;color:var(--muted)}.site-footer{background:var(--navy);color:#dbe5e8;font-size:10px;padding:15px 0}.site-footer .shell{display:flex;justify-content:space-between;gap:20px}
-@media(max-width:900px){.nav-wrap{height:85px}.main-nav{display:none;position:absolute;z-index:10;top:112px;left:0;right:0;padding:15px;background:#fff;flex-direction:column;gap:0;box-shadow:0 12px 20px #0002}.main-nav.open{display:flex}.main-nav a{padding:12px;border-bottom:1px solid var(--line)}.menu-toggle{display:block}.brand img{width:240px}.helpgrid{grid-template-columns:repeat(2,1fr)}.notice-grid{grid-template-columns:1fr 1fr}.notice-intro{padding:25px}.sequence{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr 1fr}.attorney-grid{grid-template-columns:repeat(3,1fr)}.form-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.shell{width:calc(100% - 28px)}.topline{font-size:9px}.helpgrid{width:100%}.helpgrid a{padding:10px;justify-content:flex-start}.helpgrid i{font-size:20px}.helpgrid span{font-size:11px}.hero{min-height:480px;background:linear-gradient(90deg,#fffffff0,#ffffffa0),url('{{asset('images/socal/hero-la.jpg')}}') 60%/cover}.hero h1{font-size:42px}.notice-grid,.review-grid,.urgency,.articles,.lower-grid{grid-template-columns:1fr}.notice-card{border-left:0}.sequence-copy,.steps,.urgency-copy{padding:36px 25px}.attorney-grid{grid-template-columns:1fr 1fr;gap:12px}.process-grid{grid-template-columns:1fr;gap:25px}.process-item:after{display:none}.form-grid{grid-template-columns:1fr}.cities{grid-template-columns:repeat(3,1fr)}.site-footer .shell{flex-direction:column}}
+.site-header,.card,.accordion-item,.form-control{border-color:var(--line)!important}.topline{background:var(--navy);color:#fff;font-size:.72rem;letter-spacing:.04em}.brand img{width:min(305px,68vw);max-height:78px;object-fit:contain}.brand-fallback{font-family:Georgia,serif;color:var(--navy)}.navbar-nav .nav-link{font-size:.78rem;font-weight:600;color:var(--ink);letter-spacing:.01em}.helpbar a{min-height:70px;color:var(--ink)}.helpbar i,.text-brand{color:var(--green)}.bg-navy{background:var(--navy)}.text-navy{color:var(--navy)}.btn-navy{--bs-btn-bg:var(--navy);--bs-btn-border-color:var(--navy);--bs-btn-color:#fff;--bs-btn-hover-bg:#0b3959;--bs-btn-hover-border-color:#0b3959;--bs-btn-hover-color:#fff}.btn-outline-navy{--bs-btn-color:var(--navy);--bs-btn-border-color:#9ba6a7;--bs-btn-hover-bg:var(--navy);--bs-btn-hover-border-color:var(--navy);--bs-btn-hover-color:#fff}.section-pad{padding-block:3.5rem}.section-title{font-family:Georgia,serif;color:#09273d}.section-title.text-center:after{display:block;width:48px;height:2px;margin:14px auto 0;background:var(--green);content:""}.hero{min-height:430px;background:linear-gradient(90deg,#fffffff7 0%,#ffffffdf 42%,#ffffff22 70%),url('{{asset('images/socal/hero-la.jpg')}}') center/cover}.hero h1{font-family:Georgia,serif;font-weight:700;line-height:.98;letter-spacing:-.02em;color:#09273d}.hero-copy{max-width:650px}.notice-intro:after,.sequence-copy h2:after{display:block;width:58px;height:2px;background:var(--green);content:"";margin-top:18px}.notice-card i,.review-card i,.process-item i{font-size:2.35rem}.timeline{counter-reset:step}.timeline-item{position:relative;counter-increment:step;padding-left:3.25rem}.timeline-item:before{position:absolute;left:0;top:.1rem;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:.85rem;font-weight:700;content:counter(step)}.timeline-item:not(:last-child):after{position:absolute;left:.98rem;top:2.1rem;width:1px;height:calc(100% - 1.6rem);background:#b5c5b8;content:""}.article-img{height:150px;object-fit:cover}.attorney-img{height:180px;object-fit:cover;object-position:center top}.process-item:not(:last-child):after{position:absolute;top:2rem;right:-3rem;width:6rem;border-top:1px dashed #799085;content:""}.site-footer{background:var(--navy);color:#dbe5e8;font-size:.8rem}
+@media(max-width:991.98px){.hero{background:linear-gradient(90deg,#fffffff4,#ffffffb8),url('{{asset('images/socal/hero-la.jpg')}}') 62%/cover}.process-item:not(:last-child):after{display:none}}
+@media(max-width:575.98px){.section-pad{padding-block:2.5rem}.hero{min-height:500px}.topline{font-size:.62rem}.helpbar a{min-height:auto}.article-img{height:170px}.attorney-img{height:165px}}
 </style>
 @endsection
 @section('content')
-<section class="hero"><div class="shell"><div class="hero-copy"><h1>Facing Foreclosure in Los Angeles? Know the Process. Understand Your Legal Options.</h1><p>Review clear California foreclosure information and connect with local attorneys who handle foreclosure-related matters.</p><div class="btns"><a class="button primary" href="#contact">Review My Situation</a><a class="button" href="#process">Learn the Foreclosure Process</a></div></div></div></section>
-<section class="shell" id="notices"><div class="notice-grid"><div class="notice-intro"><h2>Start With the Notice You Received</h2></div>@foreach($notices as [$icon,$title,$copy])<article class="notice-card"><i class="bi bi-{{$icon}}"></i><h3>{{$title}}</h3><p>{{$copy}}</p><a class="button" href="#contact">Learn What It Means</a></article>@endforeach</div></section>
-<section class="sequence" id="process"><div class="sequence-copy"><h2>California Foreclosure:<br>The General Sequence</h2><p>While every case is different, most nonjudicial foreclosures in California follow these general steps.</p><em>This is general information. Your dates and rights may be different.</em></div><div class="steps">@foreach([['Mortgage Payments Missed','Borrower falls behind on mortgage payments.'],['Notice of Default','Lender records a notice of default with the county.'],['Statutory Waiting Period','Minimum three months must pass after the notice of default.'],['Notice of Trustee’s Sale','Trustee records a notice of trustee’s sale and sets a sale date.'],['Trustee’s Sale','Property is sold at public auction on the scheduled sale date.']] as [$title,$copy])<div class="step"><b>{{$title}}</b><small>{{$copy}}</small></div>@endforeach</div></section>
-<section class="section shell" id="about"><h2 class="section-title">Foreclosure Matters an Attorney Can Review</h2><div class="review-grid">@foreach($reviews as [$icon,$title,$copy])<article class="review-card"><i class="bi bi-{{$icon}}"></i><div><h3>{{$title}}</h3><p>{{$copy}}</p></div></article>@endforeach</div></section>
-<section class="urgency"><div class="urgency-img"></div><div class="urgency-copy"><h2>Do Not Ignore a Recorded Notice<br>or Scheduled Sale Date</h2><p>Taking early and informed action can help you understand your rights and options. Speak with a foreclosure attorney about your situation before important deadlines pass.</p><em>Timely legal review is important. Outcomes depend on the facts of your case and the law.</em></div></section>
-<section class="section shell" id="resources"><h2 class="section-title">Explore Foreclosure Information</h2><div class="articles">@foreach([['tax.jpg','What a Notice of Default Means','Learn what triggers a notice of default and how it affects your mortgage.'],['banquet.jpg','Understanding the Notice of Trustee’s Sale','See how a sale date is set and what the notice includes.'],['auto-repair.jpg','Questions to Ask Before a Scheduled Sale','Key questions to discuss with an attorney before the sale date.']] as [$img,$title,$copy])<article class="article"><img src="{{asset('images/socal/'.$img)}}" alt=""><div><h3>{{$title}}</h3><p>{{$copy}}</p><a href="#contact">Read Article →</a></div></article>@endforeach</div></section>
-<section class="section shell" id="attorneys"><h2 class="section-title">Connect With Los Angeles Foreclosure Attorneys</h2><div class="attorney-grid">@foreach($lawyers as [$name,$firm,$city,$img])<article class="attorney"><img src="https://images.unsplash.com/photo-{{$img}}?auto=format&fit=crop&w=400&q=80" alt="{{$name}}"><h3>{{$name}}</h3><p>{{$firm}}<br>{{$city}}</p><a class="button" href="#contact">View Profile</a></article>@endforeach</div></section>
-<section class="section inquiry"><div class="shell"><h2 class="section-title">Submit One Confidential Inquiry</h2><div class="process-grid">@foreach([['file-earmark-pencil','Share Key Details','Provide basic information about your property and notices.'],['shield-lock','Inquiry Sent Securely','Your inquiry is sent to attorneys who focus on foreclosure matters.'],['people','Participating Attorneys May Contact You','Attorneys may contact you to discuss your situation.']] as [$icon,$title,$copy])<div class="process-item"><i class="bi bi-{{$icon}}"></i><b>{{$title}}</b><p>{{$copy}}</p></div>@endforeach</div></div></section>
-<section class="section shell"><div class="lower-grid"><div class="faq" id="faq"><h2 class="section-title">Frequently Asked Questions</h2>@foreach(['How does foreclosure work in California?','How long does the foreclosure process take?','Can I stop a foreclosure in Los Angeles County?','What happens if my home is sold at foreclosure?','Will foreclosure show up on my credit report?'] as $q)<details><summary>{{$q}}</summary><p>Every situation is different. An attorney can review your documents, dates, and legal options.</p></details>@endforeach</div><div><h2 class="section-title">Serving Communities Across Los Angeles County</h2><div class="cities">@foreach(['Los Angeles','Long Beach','Pasadena','Glendale','Burbank','Torrance','Santa Monica','Inglewood','Downey','Pomona','Lancaster','West Covina'] as $city)<span>{{$city}}</span>@endforeach</div></div></div>
-<form class="contact-form" id="contact"><h2 class="section-title">Tell Us About Your Foreclosure Situation</h2><div class="form-grid">@foreach([['Type of Notice You Received','Select notice type'],['Sale Date (if any)','MM/DD/YYYY'],['Lender or Servicer','Enter lender or servicer'],['Property City','Enter property city'],['First Name','Enter your first name'],['Last Name','Enter your last name'],['Email Address','Enter your email address'],['Phone Number','Enter your phone number'],['Best Time to Contact','Select time']] as [$label,$placeholder])<div class="field"><label>{{$label}}</label><input type="text" placeholder="{{$placeholder}}"></div>@endforeach</div><button class="button primary submit" type="submit">Submit One Confidential Inquiry</button><p class="confidential"><i class="bi bi-lock-fill"></i> Your information is kept confidential and shared only with attorneys who handle foreclosure matters.</p></form></section>
+<section class="hero d-flex align-items-center">
+    <div class="container">
+        <div class="hero-copy py-5">
+            <h1 class="display-4 mb-4">Facing Foreclosure in Los Angeles? Know the Process. Understand Your Legal Options.</h1>
+            <p class="lead fs-6 text-secondary col-lg-8">Review clear California foreclosure information and connect with local attorneys who handle foreclosure-related matters.</p>
+            <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                <a class="btn btn-navy rounded-0 px-4 py-2" href="#contact">Review My Situation</a>
+                <a class="btn btn-outline-navy rounded-0 px-4 py-2" href="#process">Learn the Foreclosure Process</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="notices">
+    <div class="row g-0 border-bottom">
+        <div class="col-lg-3 p-4 ps-lg-0 notice-intro">
+            <h2 class="section-title text-start h2 mb-0">Start With the Notice You Received</h2>
+        </div>
+        @foreach($notices as [$icon,$title,$copy])
+            <article class="col-md-4 col-lg-3 p-4 text-center border-start notice-card">
+                <i class="bi bi-{{$icon}} text-brand"></i>
+                <h3 class="section-title h5 mt-3 mb-2">{{$title}}</h3>
+                <p class="small text-secondary lh-base mb-4">{{$copy}}</p>
+                <a class="btn btn-outline-navy rounded-0 btn-sm w-100" href="#contact">Learn What It Means</a>
+            </article>
+        @endforeach
+    </div>
+</section>
+
+<section class="bg-white" id="process">
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            <div class="col-lg-5 bg-navy text-white p-4 p-lg-5 sequence-copy">
+                <h2 class="section-title text-white h1 mb-4">California Foreclosure:<br>The General Sequence</h2>
+                <p class="text-white-50 lh-lg">While every case is different, most nonjudicial foreclosures in California follow these general steps.</p>
+                <p class="fst-italic fs-5 text-white-50 mb-0">This is general information. Your dates and rights may be different.</p>
+            </div>
+            <div class="col-lg-7 p-4 p-lg-5">
+                <div class="timeline">
+                    @foreach([['Mortgage Payments Missed','Borrower falls behind on mortgage payments.'],['Notice of Default','Lender records a notice of default with the county.'],['Statutory Waiting Period','Minimum three months must pass after the notice of default.'],['Notice of Trustee’s Sale','Trustee records a notice of trustee’s sale and sets a sale date.'],['Trustee’s Sale','Property is sold at public auction on the scheduled sale date.']] as [$title,$copy])
+                        <div class="timeline-item pb-4">
+                            <h3 class="section-title h5 mb-1">{{$title}}</h3>
+                            <p class="small text-secondary mb-0">{{$copy}}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container section-pad" id="about">
+    <h2 class="section-title text-center mb-4">Foreclosure Matters an Attorney Can Review</h2>
+    <div class="row g-3">
+        @foreach($reviews as [$icon,$title,$copy])
+            <div class="col-md-6 col-lg-4">
+                <article class="card rounded-0 h-100 shadow-sm">
+                    <div class="card-body d-flex gap-3">
+                        <i class="bi bi-{{$icon}} text-brand"></i>
+                        <div>
+                            <h3 class="section-title h6 mb-2">{{$title}}</h3>
+                            <p class="small text-secondary lh-base mb-0">{{$copy}}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        @endforeach
+    </div>
+</section>
+
+<section class="container-fluid px-0">
+    <div class="row g-0">
+        <div class="col-lg-6">
+            <img class="w-100 h-100 object-fit-cover" src="{{asset('images/socal/hero-la.jpg')}}" alt="Los Angeles neighborhood skyline">
+        </div>
+        <div class="col-lg-6 bg-navy text-white p-4 p-lg-5">
+            <h2 class="section-title text-white h2">Do Not Ignore a Recorded Notice<br>or Scheduled Sale Date</h2>
+            <p class="text-white-50 lh-lg mt-4">Taking early and informed action can help you understand your rights and options. Speak with a foreclosure attorney about your situation before important deadlines pass.</p>
+            <p class="fst-italic text-white-50 mb-0">Timely legal review is important. Outcomes depend on the facts of your case and the law.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container section-pad" id="resources">
+    <h2 class="section-title text-center mb-4">Explore Foreclosure Information</h2>
+    <div class="row g-4">
+        @foreach([['tax.jpg','What a Notice of Default Means','Learn what triggers a notice of default and how it affects your mortgage.'],['banquet.jpg','Understanding the Notice of Trustee’s Sale','See how a sale date is set and what the notice includes.'],['auto-repair.jpg','Questions to Ask Before a Scheduled Sale','Key questions to discuss with an attorney before the sale date.']] as [$img,$title,$copy])
+            <div class="col-md-4">
+                <article class="card rounded-0 h-100 shadow-sm">
+                    <img class="card-img-top rounded-0 article-img" src="{{asset('images/socal/'.$img)}}" alt="">
+                    <div class="card-body">
+                        <h3 class="section-title h5">{{$title}}</h3>
+                        <p class="small text-secondary lh-base">{{$copy}}</p>
+                        <a class="link-underline link-underline-opacity-0 fw-semibold small text-navy" href="#contact">Read Article <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        @endforeach
+    </div>
+</section>
+
+<section class="container section-pad pt-0" id="attorneys">
+    <h2 class="section-title text-center mb-4">Connect With Los Angeles Foreclosure Attorneys</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-4">
+        @foreach($lawyers as [$name,$firm,$city,$img])
+            <div class="col">
+                <article class="card rounded-0 h-100 text-center shadow-sm">
+                    <img class="card-img-top rounded-0 attorney-img" src="https://images.unsplash.com/photo-{{$img}}?auto=format&fit=crop&w=400&q=80" alt="{{$name}}">
+                    <div class="card-body">
+                        <h3 class="section-title h6 mb-1">{{$name}}</h3>
+                        <p class="small text-secondary mb-3">{{$firm}}<br>{{$city}}</p>
+                        <a class="btn btn-outline-navy rounded-0 btn-sm" href="#contact">View Profile</a>
+                    </div>
+                </article>
+            </div>
+        @endforeach
+    </div>
+</section>
+
+<section class="section-pad bg-white border-top border-bottom">
+    <div class="container">
+        <h2 class="section-title text-center mb-4">Submit One Confidential Inquiry</h2>
+        <div class="row g-4 justify-content-center">
+            @foreach([['file-earmark-pencil','Share Key Details','Provide basic information about your property and notices.'],['shield-lock','Inquiry Sent Securely','Your inquiry is sent to attorneys who focus on foreclosure matters.'],['people','Participating Attorneys May Contact You','Attorneys may contact you to discuss your situation.']] as [$icon,$title,$copy])
+                <div class="col-md-4 position-relative process-item text-center px-lg-4">
+                    <i class="bi bi-{{$icon}} text-brand"></i>
+                    <h3 class="section-title h6 mt-2">{{$title}}</h3>
+                    <p class="small text-secondary mb-0">{{$copy}}</p>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section class="container section-pad">
+    <div class="row g-5">
+        <div class="col-lg-6" id="faq">
+            <h2 class="section-title text-center mb-4">Frequently Asked Questions</h2>
+            <div class="accordion accordion-flush" id="faqAccordion">
+                @foreach(['How does foreclosure work in California?','How long does the foreclosure process take?','Can I stop a foreclosure in Los Angeles County?','What happens if my home is sold at foreclosure?','Will foreclosure show up on my credit report?'] as $index => $q)
+                    <div class="accordion-item bg-transparent">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent px-0 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq-{{$index}}">
+                                {{$q}}
+                            </button>
+                        </h3>
+                        <div id="faq-{{$index}}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body px-0 small text-secondary">
+                                Every situation is different. An attorney can review your documents, dates, and legal options.
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="section-title text-center mb-4">Serving Communities Across Los Angeles County</h2>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-xl-4 g-2">
+                @foreach(['Los Angeles','Long Beach','Pasadena','Glendale','Burbank','Torrance','Santa Monica','Inglewood','Downey','Pomona','Lancaster','West Covina'] as $city)
+                    <div class="col"><span class="d-block bg-white border text-center small fw-semibold py-2 px-2">{{$city}}</span></div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+    <form class="bg-white border shadow-sm p-4 p-lg-5 mt-5" id="contact">
+        <h2 class="section-title text-center mb-4">Tell Us About Your Foreclosure Situation</h2>
+        <div class="row g-3">
+            @foreach([['Type of Notice You Received','Select notice type'],['Sale Date (if any)','MM/DD/YYYY'],['Lender or Servicer','Enter lender or servicer'],['Property City','Enter property city'],['First Name','Enter your first name'],['Last Name','Enter your last name'],['Email Address','Enter your email address'],['Phone Number','Enter your phone number'],['Best Time to Contact','Select time']] as [$label,$placeholder])
+                <div class="col-md-6 col-lg-4">
+                    <label class="form-label small fw-semibold">{{$label}}</label>
+                    <input class="form-control form-control-sm rounded-0" type="text" placeholder="{{$placeholder}}">
+                </div>
+            @endforeach
+        </div>
+        <button class="btn btn-navy rounded-0 d-flex justify-content-center mx-auto px-5 mt-4" type="submit">Submit One Confidential Inquiry</button>
+        <p class="small text-secondary text-center mt-3 mb-0"><i class="bi bi-lock-fill"></i> Your information is kept confidential and shared only with attorneys who handle foreclosure matters.</p>
+    </form>
+</section>
 @endsection
-@section('page_js')<script>document.querySelector('.menu-toggle')?.addEventListener('click',function(){let n=document.querySelector('.main-nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))})</script>@endsection
