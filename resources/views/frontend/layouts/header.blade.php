@@ -1,4 +1,4 @@
-<header class="site-header bg-white">
+<header class="site-header bg-white sticky-top shadow-sm">
     <div class="topline text-center py-2">Los Angeles County Foreclosure Information &amp; Attorney Access</div>
     <nav class="navbar navbar-expand-lg bg-white py-3">
         <div class="container">

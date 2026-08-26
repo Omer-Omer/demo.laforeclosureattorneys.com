@@ -25,26 +25,71 @@
 
         body {
             background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+            line-height: 1.5;
             margin: 0;
         }
 
-        .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+        .container,
+        .shell {
+            width: calc(100% - 48px);
+            max-width: 1600px;
+        }
+
+        .shell {
+            --bs-gutter-x: 1.5rem;
+            padding-right: calc(var(--bs-gutter-x) * .5);
+            padding-left: calc(var(--bs-gutter-x) * .5);
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        @media (max-width: 575.98px) {
+            .container,
+            .shell {
+                width: calc(100% - 24px);
+            }
+        }
 
         img {
             max-width: 100%;
+        }
+
+        .footer-logo {
+            width: 220px;
+            max-width: 70vw;
+            background: #fff;
+            padding: .4rem .6rem;
+        }
+
+        @media (min-width: 992px) {
+            .site-header .navbar-brand {
+                width: 40%;
+                max-width: 420px;
+            }
+
+            .site-header .brand img {
+                width: 100%;
+            }
         }
     </style>
     @yield('page_css')
 </head>
 
 <body>
-    @include('frontend.layouts.header')
+    @hasSection('hide_layout_header')
+    @else
+        @include('frontend.layouts.header')
+    @endif
 
     <main>
         @yield('content')
     </main>
 
-    @include('frontend.layouts.footer')
+    @hasSection('hide_layout_footer')
+    @else
+        @include('frontend.layouts.footer')
+    @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     @yield('page_js')
